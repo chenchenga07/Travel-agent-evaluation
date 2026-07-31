@@ -26,12 +26,12 @@ These are the same four core metrics used in the evaluation workflow diagram.
 They show whether the new version produces better recommendations, even when
 business KPIs need more traffic to move.
 
-| Metric | Calculation | Experiment comparison |
-| --- | --- | --- |
-| Precision@5 | Relevant Top-5 destinations (judge grade >= 2) / 5 | Mean per user request: B − A |
-| NDCG@5 | DCG of the five relevance grades / ideal DCG for the same grades | Mean per user request: B − A |
-| Budget feasibility | Returned destinations within the parsed trip budget / returned destinations with a checkable budget | Pooled rate: B − A |
-| Claim-level Faithfulness | Claims supported by saved catalog and recommendation evidence / verifiable factual claims | Pooled rate: B − A |
+| Metric | Calculation |
+| --- | --- |
+| Precision@5 | Relevant Top-5 destinations (judge grade >= 2) / 5 |
+| NDCG@5 | DCG of the five relevance grades / ideal DCG for the same grades |
+| Budget feasibility | Returned destinations within the parsed trip budget / returned destinations with a checkable budget |
+| Claim-level Faithfulness | Claims supported by saved catalog and recommendation evidence / verifiable factual claims |
 
 Before launch, run both versions on the fixed 60-case benchmark. During the
 A/B test, randomly sample an equal number of responses from A and B for the
