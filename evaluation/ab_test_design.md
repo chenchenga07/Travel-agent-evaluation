@@ -1,88 +1,106 @@
-# Online A/B Test: Previous Agent vs New Agent
+# A/B Test: Previous Agent vs New Agent
 
 ## Goal and setup
 
-Test whether a new travel-agent version improves meaningful destination
-engagement without harming reliability, user trust, or cost.
+Test whether the new agent improves recommendation quality **and** produces
+better user and business outcomes.
 
-- **Control A:** the frozen previous production agent.
-- **Treatment B:** the new agent version.
-- Keep UI, traffic sources, catalog availability, and event logging identical;
-  only the agent version changes.
-- Randomize 50/50 by stable user ID and keep assignment sticky across sessions.
-- Analyze users according to their assigned version (intention-to-treat).
-- Log `experiment_id`, `variant`, `agent_version`, `user_id`, `session_id`,
-  `request_id`, timestamp, and recommendation rank on every event.
+- **Control A:** frozen previous agent.
+- **Treatment B:** new agent.
+- Randomize users 50/50 by stable user ID and keep the assignment across
+  sessions.
+- Keep the UI, traffic sources, destination catalog, inventory, and event
+  logging identical. Only the agent version changes.
+- Log the experiment arm, agent version, user/session/request IDs,
+  recommendation rank, response, evidence, latency, and downstream events.
 
-“Observing metrics” is not the usual term. **Diagnostic metrics** or
-**funnel metrics** is clearer: they explain where and why the primary metric
-changed.
+The experiment has two complementary measurement layers:
 
-## 1. Core metrics
+1. **Agent-quality metrics:** measured before launch on the same benchmark and
+   during the experiment on a random sample of conversations.
+2. **Online business metrics:** measured on all eligible experiment traffic.
 
-These decide whether the new version creates more business or user value.
-Predeclare one primary metric to avoid selecting whichever result looks best.
+## 1. Agent-quality metrics
+
+These are the same four core metrics used in the evaluation workflow diagram.
+They show whether the new version produces better recommendations, even when
+business KPIs need more traffic to move.
+
+| Metric | Calculation | Experiment comparison |
+| --- | --- | --- |
+| Precision@5 | Relevant Top-5 destinations (judge grade >= 2) / 5 | Mean per user request: B − A |
+| NDCG@5 | DCG of the five relevance grades / ideal DCG for the same grades | Mean per user request: B − A |
+| Budget feasibility | Returned destinations within the parsed trip budget / returned destinations with a checkable budget | Pooled rate: B − A |
+| Claim-level Faithfulness | Claims supported by saved catalog and recommendation evidence / verifiable factual claims | Pooled rate: B − A |
+
+Before launch, run both versions on the fixed 60-case benchmark. During the
+A/B test, randomly sample an equal number of responses from A and B for the
+same AI-judge and deterministic-verification pipeline. Keep the judge prompt,
+model, evidence, and grading rubric fixed across variants.
+
+## 2. Online business metrics
+
+These show whether an improvement in agent quality creates user or business
+value. Predeclare one primary metric.
 
 | Role | Metric | Definition | Desired direction |
 | --- | --- | --- | --- |
-| **Primary** | Destination-card CTR | Unique exposed users who click at least one recommended destination / users shown at least one recommendation | Higher |
-| Secondary | Hotel-search start rate | Users who start a hotel search from an agent recommendation / exposed users | Higher |
-| Secondary | Booking conversion rate | Users with a completed booking within the attribution window / exposed users | Higher |
-| Secondary | Gross booking value per exposed user | Total attributed booking value / exposed users | Higher |
+| **Primary** | Destination-card CTR | Exposed users who click at least one recommended destination / users shown recommendations | Higher |
+| Secondary | Hotel-search start rate | Users who start a hotel search from a recommendation / exposed users | Higher |
+| Secondary | Booking conversion rate | Users with an attributed completed booking / exposed users | Higher |
+| Secondary | Gross booking value per exposed user | Attributed gross booking value / exposed users | Higher |
 
-For an early-stage mock project, Destination-card CTR is the practical primary
-metric. Booking conversion and booking value usually require much more traffic
-and a longer attribution window.
+Destination-card CTR is the practical primary metric for this mock project.
+Booking conversion and booking value normally require more traffic and a
+longer attribution window.
 
-## 2. Diagnostic / funnel metrics
+## 3. Diagnostic / funnel metrics
 
-These locate the step responsible for a gain or loss. They are not independent
+These explain where and why the core metrics changed; they are not independent
 success criteria.
 
-| Funnel step or behavior | Metric definition | Interpretation |
+| Funnel step or behavior | Metric |
+| --- | --- |
+| Request → recommendations | Successful result-view rate |
+| Recommendations → click | CTR by rank 1–5; cards viewed; time to first click |
+| Click → hotel search | Search continuation rate |
+| Hotel search → property selection | Property-selection rate |
+| Property selection → checkout | Checkout-start rate |
+| Checkout → booking | Checkout completion rate |
+| Conversation behavior | Follow-up rate, reformulation rate, turns per session |
+| User segments | Quality and business metrics by origin, budget, child age, interest, and device |
+
+Report both step conversion and cumulative conversion from recommendation
+exposure. A higher follow-up rate can mean engagement or confusion, so
+interpret it with downstream behavior.
+
+## 4. Operational guardrails
+
+| Area | Metric | Example rule |
 | --- | --- | --- |
-| Request submitted → results shown | Successful result-view rate = users shown recommendations / users submitting a request | Detects API, parser, and empty-result losses |
-| Results shown → destination clicked | Destination-card CTR, also split by rank 1–5 | Shows shortlist and ranking attractiveness |
-| Destination clicked → hotel search | Search continuation rate = hotel-search starters / destination clickers | Tests whether the destination is actionable |
-| Hotel search → property selected | Property-selection rate = users selecting a property / hotel-search starters | Finds downstream inventory or relevance issues |
-| Property selected → checkout | Checkout-start rate = checkout starters / property selectors | Diagnoses price and product-detail friction |
-| Checkout → booking | Checkout completion rate = bookings / checkout starters | Separates recommendation effects from checkout issues |
-| Conversation behavior | Follow-up rate, reformulation rate, turns per session | More turns can mean engagement or confusion; interpret with downstream conversion |
-| Recommendation usage | CTR by rank, number of cards viewed, time to first click | Diagnoses ranking position and choice overload |
-| Segment performance | Core and funnel metrics by origin, budget, child age, interest, device | Detects heterogeneous effects hidden by the average |
+| Availability | No-recommendation rate | B must not increase by more than 1 percentage point |
+| Reliability | API error and fallback rates | No meaningful increase |
+| Latency | p50 and p95 response latency | B p95 must not exceed A by more than 10% |
+| User trust | Complaint, dislike, and immediate-exit rates | No meaningful increase |
+| Cost | Model cost per exposed user and per destination click | Stay within the agreed budget |
+| Experiment health | Sample-ratio mismatch, missing events, variant contamination | Must pass before reading results |
 
-Report both conversion at each step and cumulative conversion from exposure.
-Do not treat a higher follow-up rate as automatically good.
-
-## 3. Guardrail metrics
-
-The treatment must not improve clicks by degrading trust, reliability, or
-economics.
-
-| Area | Metric | Example decision threshold |
-| --- | --- | --- |
-| Availability | No-recommendation rate | Treatment must not increase by more than 1 percentage point |
-| Reliability | API error rate and deterministic-fallback rate | No statistically or practically meaningful increase |
-| Latency | p50 and p95 end-to-end response latency | p95 must not exceed control by >10%; project ceiling 10s |
-| Grounding | Unsupported-claim and destination-hallucination rates on a sampled log set | No increase; hallucination target <=1% |
-| User trust | Complaint, hide, dislike, and immediate-exit rates | No meaningful increase |
-| Cost | Model cost per exposed user and per destination click | Stay within the pre-agreed budget |
-| Experiment health | Sample-ratio mismatch, missing-event rate, cross-variant contamination | Must pass before reading business results |
+Faithfulness is listed under agent quality rather than repeated here.
 
 ## Analysis and decision rule
 
-1. Define the baseline rate, minimum detectable effect, attribution window,
-   sample size, and test duration before launch.
-2. Report absolute difference, relative lift, and 95% confidence interval.
-3. Check sample-ratio mismatch and instrumentation before interpreting outcomes.
-4. Read the primary metric first, then guardrails, then diagnostic metrics.
-5. Ship B only if the primary metric improves by the predeclared practical
-   threshold, the confidence interval supports the decision, and no guardrail
-   or important user segment materially regresses.
-6. Do not claim that offline Precision@5 gains guarantee online booking gains;
-   the A/B test exists to validate that link.
+1. Predefine the baseline, minimum detectable effect, attribution window,
+   sample size, duration, and one online primary metric.
+2. Validate instrumentation and sample-ratio balance.
+3. Compare the four agent-quality metrics for A and B, with overall and major
+   user-segment results.
+4. Compare Destination-card CTR, then the secondary business and funnel
+   metrics.
+5. Report absolute difference, relative lift, and 95% confidence interval.
+6. Ship B only when it improves the primary business metric, shows a credible
+   improvement in recommendation quality, and causes no material operational
+   or important-segment regression.
 
-Google’s commerce experimentation guidance similarly treats the existing
-system as the control, logs the experiment arm with user events, and compares
-business metrics with lift and confidence intervals:
-https://docs.cloud.google.com/retail/docs/a-b-testing
+Offline quality improvements do not guarantee more bookings. Observing both
+layers is how the experiment tests whether better recommendations translate
+into better product outcomes.
