@@ -67,31 +67,6 @@ See the [full evaluation report](evaluation/results/report.md) and
 └── web/                    # Cloudflare-hosted agent and prepared catalog
 ```
 
-## Reproduce
-
-Recalculate metrics from the saved evaluation run:
-
-```bash
-node evaluation/compute_metrics.mjs
-```
-
-Run a new evaluation:
-
-```bash
-node evaluation/generate_benchmark.mjs
-node evaluation/run_agent.mjs
-GLM_API_KEY=your_key node evaluation/judge.mjs
-node evaluation/compute_metrics.mjs
-```
-
-Build the web app:
-
-```bash
-cd web
-npm ci
-npm test
-```
-
 The benchmark uses simulated requests and LLM-generated silver relevance
 labels. It demonstrates an evaluation workflow; it is not a production launch
 decision or a source of live travel inventory, fares, routes, or weather.
