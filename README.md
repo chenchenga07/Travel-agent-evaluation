@@ -14,6 +14,10 @@ an LLM explains the shortlist without choosing or re-ranking destinations.
 
 ![Agent evaluation workflow](docs/diagrams/agent-evaluation-flow.png)
 
+**Evaluation scope:** This project evaluates only the agent's response to the
+user's first request (single-turn evaluation). It does not evaluate follow-up
+questions, context updates, or complete multi-turn conversations.
+
 ## Evaluation design
 
 - 60 simulated first-turn requests across origin, month, budget, child age,
