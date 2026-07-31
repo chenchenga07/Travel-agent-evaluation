@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">How the travel agent is evaluated</title>
+  <desc id="desc">A benchmark case is carried from stratified test design through the agent response, calibrated AI judging, deterministic verification, metric calculation, and aggregation across 60 cases.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#173B42"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#173B42" flood-opacity="0.10"/>
+    </filter>
+    <style>
+      text { font-family: Inter, Aptos, Arial, sans-serif; fill: #173B42; }
+      .title { font-size: 50px; font-weight: 700; }
+      .subtitle { font-size: 23px; fill: #526D73; }
+      .case { font-size: 20px; font-weight: 700; }
+      .step-number { font-size: 23px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; }
+      .phase { font-size: 14px; font-weight: 700; letter-spacing: 1.5px; fill: #526D73; }
+      .step-title { font-size: 25px; font-weight: 700; }
+      .body { font-size: 18px; fill: #526D73; }
+      .body-strong { font-size: 18px; font-weight: 700; }
+      .metric { font-size: 20px; font-weight: 700; }
+      .small { font-size: 16px; fill: #526D73; }
+      .micro { font-size: 14px; fill: #526D73; }
+      .number { font-variant-numeric: tabular-nums; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect width="1920" height="1080" fill="#F8F4EC"/>
+  <text class="title" x="70" y="76">How we evaluate the agent — from one case to the scorecard</text>
+  <text class="subtitle" x="72" y="118">The same process is repeated across 60 cases; the example below is DRE-0001 from the saved evaluation run.</text>
+  <line x1="72" y1="148" x2="1848" y2="148" stroke="#173B42" stroke-width="2"/>
+
+  <!-- Case ribbon -->
+  <rect x="70" y="176" width="1780" height="82" rx="18" fill="#FCE5BC" stroke="#F3A33B" stroke-width="2"/>
+  <text x="100" y="210" class="phase">CASE DRE-0001</text>
+  <text x="100" y="239" class="case">Shenzhen • March • 3 days • ¥5,000 • 2 adults + child age 2 • animals &amp; nature • avoid heat • stroller</text>
+
+  <!-- Connectors -->
+  <line x1="390" y1="553" x2="425" y2="553" stroke="#173B42" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="760" y1="553" x2="795" y2="553" stroke="#173B42" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="1130" y1="553" x2="1165" y2="553" stroke="#173B42" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="1500" y1="553" x2="1535" y2="553" stroke="#173B42" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Step 1 -->
+  <rect x="55" y="300" width="335" height="610" rx="24" fill="#FFFDF9" stroke="#AAC4C7" stroke-width="2" filter="url(#shadow)"/>
+  <circle cx="100" cy="346" r="24" fill="#F3A33B"/>
+  <text x="100" y="347" class="step-number">1</text>
+  <text x="138" y="340" class="phase">BUILD TEST CASE</text>
+  <text x="85" y="402" class="step-title">Define input</text>
+  <text x="85" y="448" class="body-strong">User request</text>
+  <text x="85" y="481" class="body">The case ribbon above</text>
+  <text x="85" y="511" class="body">contains the full request.</text>
+  <text x="85" y="560" class="body-strong">Expected parsed fields</text>
+  <text x="85" y="594" class="body">origin = Shenzhen</text>
+  <text x="85" y="625" class="body">month = 3</text>
+  <text x="85" y="656" class="body">days = 3</text>
+  <text x="85" y="687" class="body">budget = ¥5,000</text>
+  <text x="85" y="718" class="body">interest = animals &amp; nature</text>
+  <text x="85" y="749" class="body">preference = avoid heat</text>
+  <text x="85" y="780" class="body">stroller = required</text>
+  <rect x="85" y="833" width="275" height="48" rx="12" fill="#FCE5BC"/>
+  <text x="222" y="858" class="body-strong" text-anchor="middle">Reference for parsing checks</text>
+
+  <!-- Step 2 -->
+  <rect x="425" y="300" width="335" height="610" rx="24" fill="#DCEFF0" stroke="#4FA9AD" stroke-width="2" filter="url(#shadow)"/>
+  <circle cx="470" cy="346" r="24" fill="#4FA9AD"/>
+  <text x="470" y="347" class="step-number">2</text>
+  <text x="508" y="340" class="phase">RUN THE AGENT</text>
+  <text x="455" y="402" class="step-title">Save actual output</text>
+  <text x="455" y="448" class="body-strong">Parsed intent</text>
+  <text x="455" y="481" class="body">All expected fields correct</text>
+  <text x="455" y="511" class="body">for this case.</text>
+  <text x="455" y="557" class="body-strong">Returned Top 5</text>
+  <text x="455" y="592" class="body">1  Zhuhai</text>
+  <text x="455" y="626" class="body">2  Guangzhou</text>
+  <text x="455" y="660" class="body">3  Shantou</text>
+  <text x="455" y="694" class="body">4  Haikou</text>
+  <text x="455" y="728" class="body">5  Guilin</text>
+  <text x="455" y="800" class="body-strong">Also record</text>
+  <text x="455" y="831" class="body">answer • evidence • latency • status</text>
+
+  <!-- Step 3 -->
+  <rect x="795" y="300" width="335" height="610" rx="24" fill="#FFFDF9" stroke="#AAC4C7" stroke-width="2" filter="url(#shadow)"/>
+  <circle cx="840" cy="346" r="24" fill="#F3A33B"/>
+  <text x="840" y="347" class="step-number">3</text>
+  <text x="878" y="340" class="phase">EXTRACT &amp; VERIFY</text>
+  <text x="825" y="402" class="step-title">Grade &amp; check claims</text>
+  <text x="825" y="448" class="body-strong">Relevance grade: 0–3</text>
+  <text x="825" y="487" class="body">Zhuhai</text>
+  <text x="1060" y="487" class="body number">2</text>
+  <text x="825" y="523" class="body">Guangzhou</text>
+  <text x="1060" y="523" class="body number">2</text>
+  <text x="825" y="559" class="body">Shantou</text>
+  <text x="1060" y="559" class="body number">2</text>
+  <text x="825" y="595" class="body">Haikou</text>
+  <text x="1060" y="595" class="body number">1</text>
+  <text x="825" y="631" class="body">Guilin</text>
+  <text x="1060" y="631" class="body number">1</text>
+  <text x="825" y="680" font-size="16" font-weight="700">Atomic claims in this answer</text>
+  <text x="1060" y="706" class="micro" text-anchor="middle">SUPPORTED / TOTAL</text>
+  <text x="825" y="735" class="small">destination / rank</text>
+  <text x="1060" y="735" class="small number">5 / 5</text>
+  <text x="825" y="775" class="small">historical climate</text>
+  <text x="1060" y="775" class="small number">5 / 5</text>
+  <text x="825" y="815" class="small">activity cost</text>
+  <text x="1060" y="815" class="small number">3 / 5</text>
+
+  <!-- Step 4 -->
+  <rect x="1165" y="300" width="335" height="610" rx="24" fill="#DCEFF0" stroke="#4FA9AD" stroke-width="2" filter="url(#shadow)"/>
+  <circle cx="1210" cy="346" r="24" fill="#4FA9AD"/>
+  <text x="1210" y="347" class="step-number">4</text>
+  <text x="1248" y="340" class="phase">CALCULATE METRICS</text>
+  <text x="1195" y="402" class="step-title">Score this case</text>
+  <text x="1195" y="470" class="metric">Precision@5 = 3 / 5 = 60%</text>
+  <text x="1195" y="501" class="micro">3 destinations have relevance grade ≥2</text>
+  <text x="1195" y="580" class="metric">NDCG@5 = 0.469</text>
+  <text x="1195" y="611" class="micro">DCG of [2,2,2,1,1] ÷ ideal DCG</text>
+  <text x="1195" y="690" class="metric">Budget feasibility = 100%</text>
+  <text x="1195" y="721" class="micro">5 feasible recommendations ÷ 5 returned</text>
+  <text x="1195" y="800" class="metric">Faithfulness = 13 / 15 = 86.7%</text>
+  <text x="1195" y="831" class="micro">supported claims ÷ verifiable claims</text>
+
+  <!-- Step 5 -->
+  <rect x="1535" y="300" width="335" height="610" rx="24" fill="#FFFDF9" stroke="#AAC4C7" stroke-width="2" filter="url(#shadow)"/>
+  <circle cx="1580" cy="346" r="24" fill="#F3A33B"/>
+  <text x="1580" y="347" class="step-number">5</text>
+  <text x="1618" y="340" class="phase">AGGREGATE 60 CASES</text>
+  <text x="1565" y="402" class="step-title">Agent scorecard</text>
+  <text x="1565" y="449" class="body-strong">CORE METRICS</text>
+  <text x="1565" y="480" class="small">Precision@5 = 61.3% (case mean)</text>
+  <text x="1565" y="508" class="small">NDCG@5 = 0.556 (case mean)</text>
+  <text x="1565" y="536" class="small">Budget feasibility = 73.6% (209 / 284)</text>
+  <text x="1565" y="564" class="small">Faithfulness = 99.7% (1442 / 1446)</text>
+  <text x="1565" y="630" class="body-strong">DIAGNOSTIC METRICS</text>
+  <text x="1565" y="668" class="small">Request failure rate 0.0%</text>
+  <text x="1565" y="696" class="small">No-result rate 5.0%</text>
+  <text x="1565" y="724" class="small">Intent parsing accuracy 93.3%</text>
+  <text x="1565" y="752" class="small">P95 latency 20.2s</text>
+  <text x="1565" y="780" class="small">Paraphrase stability 0.852</text>
+  <text x="1565" y="808" class="small">Performance gaps across user groups</text>
+</svg>

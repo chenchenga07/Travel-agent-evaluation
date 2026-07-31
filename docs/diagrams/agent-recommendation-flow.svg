@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">How the travel agent creates destination recommendations</title>
+  <desc id="desc">User input and prepared travel data flow through request understanding, evidence matching, feature calculation, ranking, and grounded LLM response generation.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#173B42"/>
+    </marker>
+    <marker id="arrowTeal" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#4FA9AD"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#173B42" flood-opacity="0.10"/>
+    </filter>
+    <style>
+      text { font-family: Inter, Aptos, Arial, sans-serif; fill: #173B42; }
+      .title { font-size: 50px; font-weight: 700; }
+      .subtitle { font-size: 23px; fill: #526D73; }
+      .source-title { font-size: 22px; font-weight: 700; }
+      .step-number { font-size: 23px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; }
+      .phase { font-size: 14px; font-weight: 700; letter-spacing: 1.5px; fill: #526D73; }
+      .step-title { font-size: 27px; font-weight: 700; }
+      .body { font-size: 18px; fill: #526D73; }
+      .body-strong { font-size: 18px; font-weight: 700; }
+      .small { font-size: 16px; fill: #526D73; }
+      .formula { font-size: 22px; font-weight: 700; }
+    </style>
+  </defs>
+
+  <rect width="1920" height="1080" fill="#F8F4EC"/>
+  <text class="title" x="70" y="76">How the travel agent turns family needs into a grounded Top 5</text>
+  <text class="subtitle" x="72" y="118">Two data sources feed a deterministic recommender; the LLM explains the result but does not choose the destinations.</text>
+  <line x1="72" y1="148" x2="1848" y2="148" stroke="#173B42" stroke-width="2"/>
+
+  <!-- Data sources -->
+  <rect x="60" y="198" width="385" height="330" rx="24" fill="#FCE5BC" stroke="#F3A33B" stroke-width="3" filter="url(#shadow)"/>
+  <circle cx="108" cy="250" r="25" fill="#F3A33B"/>
+  <text x="108" y="251" class="step-number">U</text>
+  <text x="148" y="258" class="source-title">USER-PROVIDED DATA</text>
+  <text x="92" y="312" class="body-strong">Structured family profile</text>
+  <text x="92" y="344" class="body">• adults and children</text>
+  <text x="92" y="373" class="body">• each child’s age and interests</text>
+  <text x="92" y="402" class="body">• stroller requirement</text>
+  <text x="92" y="444" class="body-strong">Conversation</text>
+  <text x="92" y="474" class="body">origin • month • days • budget</text>
+  <text x="92" y="503" class="body">heat • crowding • pace preferences</text>
+
+  <rect x="60" y="548" width="385" height="380" rx="24" fill="#DCEFF0" stroke="#4FA9AD" stroke-width="3" filter="url(#shadow)"/>
+  <circle cx="108" cy="600" r="25" fill="#4FA9AD"/>
+  <text x="108" y="601" class="step-number">D</text>
+  <text x="148" y="608" class="source-title">PREPARED TRAVEL DATA</text>
+  <text x="92" y="662" class="body">• 114 candidate destinations</text>
+  <text x="92" y="693" class="body">• attraction names and interest tags</text>
+  <text x="92" y="724" class="body">• coordinates and elevation</text>
+  <text x="92" y="755" class="body">• historical monthly climate</text>
+  <text x="92" y="786" class="body">• peak season and crowding level</text>
+  <text x="92" y="817" class="body">• family convenience signal</text>
+  <text x="92" y="848" class="body">• modeled transport</text>
+  <text x="108" y="877" class="body">and cost parameters</text>
+  <text x="92" y="910" class="small">Fixed local evidence • no live data</text>
+
+  <!-- Main flow connectors -->
+  <line x1="445" y1="350" x2="500" y2="350" stroke="#173B42" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="750" y1="515" x2="780" y2="515" stroke="#173B42" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="1030" y1="515" x2="1060" y2="515" stroke="#173B42" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="1310" y1="515" x2="1340" y2="515" stroke="#173B42" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="1590" y1="515" x2="1620" y2="515" stroke="#173B42" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M445 744 H880 Q905 744 905 719 V690" fill="none" stroke="#4FA9AD" stroke-width="3" stroke-dasharray="9 8" marker-end="url(#arrowTeal)"/>
+  <text x="474" y="728" class="small">catalog evidence enters matching</text>
+
+  <!-- Step 1 -->
+  <rect x="500" y="255" width="250" height="435" rx="24" fill="#FFFDF9" stroke="#AAC4C7" stroke-width="2" filter="url(#shadow)"/>
+  <circle cx="540" cy="300" r="23" fill="#F3A33B"/>
+  <text x="540" y="301" class="step-number">1</text>
+  <text x="575" y="294" class="phase">PARSE</text>
+  <text x="525" y="352" class="step-title">Understand</text>
+  <text x="525" y="384" class="step-title">the request</text>
+  <text x="525" y="434" class="body">Catalog-name match</text>
+  <text x="525" y="464" class="body">→ origin</text>
+  <text x="525" y="505" class="body">Regex extraction</text>
+  <text x="525" y="535" class="body">→ month, days, budget</text>
+  <text x="525" y="576" class="body">Keyword lookup</text>
+  <text x="525" y="606" class="body">→ heat, quiet, pace</text>
+  <text x="525" y="647" class="body">Merge selected interests</text>
+
+  <!-- Step 2 -->
+  <rect x="780" y="255" width="250" height="435" rx="24" fill="#DCEFF0" stroke="#4FA9AD" stroke-width="2" filter="url(#shadow)"/>
+  <circle cx="820" cy="300" r="23" fill="#4FA9AD"/>
+  <text x="820" y="301" class="step-number">2</text>
+  <text x="855" y="294" class="phase">MATCH</text>
+  <text x="805" y="352" class="step-title">Find evidence</text>
+  <text x="805" y="402" class="body">Start with 114 destinations</text>
+  <text x="805" y="447" class="body">Interest-tag intersection</text>
+  <text x="805" y="479" class="body">+</text>
+  <text x="805" y="511" class="body">POI-name evidence check</text>
+  <text x="805" y="556" class="body">Example:</text>
+  <text x="805" y="586" class="body">“outdoor” needs mountain,</text>
+  <text x="805" y="612" class="body">waterfall or canyon</text>
+  <text x="805" y="638" class="body">evidence</text>
+
+  <!-- Step 3 -->
+  <rect x="1060" y="255" width="250" height="435" rx="24" fill="#FCE5BC" stroke="#F3A33B" stroke-width="2" filter="url(#shadow)"/>
+  <circle cx="1100" cy="300" r="23" fill="#F3A33B"/>
+  <text x="1100" y="301" class="step-number">3</text>
+  <text x="1135" y="294" class="phase">CALCULATE</text>
+  <text x="1085" y="352" class="step-title">Create trip</text>
+  <text x="1085" y="384" class="step-title">features</text>
+  <text x="1085" y="430" class="body">Distance = Haversine</text>
+  <text x="1085" y="464" class="body">Route km = distance × 1.18</text>
+  <text x="1085" y="498" class="body">Time = km ÷ mode speed</text>
+  <text x="1085" y="526" class="body">+ fixed overhead</text>
+  <text x="1085" y="568" class="body">Trip cost = access + stay</text>
+  <text x="1085" y="596" class="body">+ meals + local + activities</text>
+  <text x="1085" y="638" class="body">Read climate, crowding,</text>
+  <text x="1085" y="666" class="body">elevation and peak season</text>
+
+  <!-- Step 4 -->
+  <rect x="1340" y="255" width="250" height="435" rx="24" fill="#DCEFF0" stroke="#4FA9AD" stroke-width="2" filter="url(#shadow)"/>
+  <circle cx="1380" cy="300" r="23" fill="#4FA9AD"/>
+  <text x="1380" y="301" class="step-number">4</text>
+  <text x="1415" y="294" class="phase">RANK</text>
+  <text x="1365" y="352" class="step-title">Score, filter</text>
+  <text x="1365" y="384" class="step-title">and rank</text>
+  <text x="1365" y="432" class="body">Base score 45</text>
+  <text x="1365" y="466" class="body">+ age-adjusted interest fit</text>
+  <text x="1365" y="500" class="body">+ convenience</text>
+  <text x="1365" y="534" class="body">± climate, crowding,</text>
+  <text x="1365" y="562" class="body">budget and distance</text>
+  <text x="1365" y="596" class="body">− altitude / stroller risks</text>
+  <text x="1365" y="638" class="body">Filter over-budget options</text>
+  <text x="1365" y="668" class="body">Sort → select Top 5</text>
+
+  <!-- Step 5 -->
+  <rect x="1620" y="255" width="250" height="435" rx="24" fill="#FFFDF9" stroke="#AAC4C7" stroke-width="2" filter="url(#shadow)"/>
+  <circle cx="1660" cy="300" r="23" fill="#F3A33B"/>
+  <text x="1660" y="301" class="step-number">5</text>
+  <text x="1695" y="294" class="phase">EXPLAIN</text>
+  <text x="1645" y="352" class="step-title">Grounded LLM</text>
+  <text x="1645" y="402" class="body">Receives ranked evidence:</text>
+  <text x="1645" y="433" class="body">Top 5, POIs, climate,</text>
+  <text x="1645" y="464" class="body">modeled time and cost</text>
+  <text x="1645" y="508" class="body">Must preserve rank</text>
+  <text x="1645" y="539" class="body">Must not add facts</text>
+  <text x="1645" y="583" class="body">Outputs concise reasons</text>
+  <text x="1645" y="614" class="body">and planning limitations</text>
+
+  <!-- Formula callout -->
+  <rect x="500" y="765" width="1370" height="178" rx="24" fill="#FFFDF9" stroke="#AAC4C7" stroke-width="2"/>
+  <text x="540" y="812" class="phase">RANKING LOGIC — SIMPLE VIEW</text>
+  <text x="540" y="856" class="formula">45 + interest fit + convenience + climate / crowding / budget / distance adjustments − risk penalties</text>
+  <text x="540" y="902" class="body">Budget filter → sort by score → break ties by distance, then destination name → return Top 5</text>
+  <text x="500" y="1005" class="small">On follow-up, all previous user messages are combined and the complete pipeline runs again.</text>
+</svg>
